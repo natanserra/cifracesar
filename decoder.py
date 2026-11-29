@@ -1,11 +1,7 @@
-"""Decodificador para uma cifra de César com alfabeto de 16 letras (a-p),
-combinada com um base16 customizado. Faz força bruta nas 16 chaves possíveis.
-"""
-
 import argparse
 import string
 
-ALFABETO = string.ascii_lowercase[:16]  # 'abcdefghijklmnop'
+ALFABETO = string.ascii_lowercase[:16] 
 
 
 def validar_entrada(texto):
@@ -26,12 +22,12 @@ def decodificar_base16(texto):
     for i in range(0, len(texto), 2):
         alto = ALFABETO.index(texto[i])
         baixo = ALFABETO.index(texto[i + 1])
-        resultado += chr((alto << 4) + baixo)  # alto * 16 + baixo
+        resultado += chr((alto << 4) + baixo) 
     return resultado
 
 
 def decodificar(texto, chave):
-    """Desfaz o deslocamento e depois o base16 customizado."""
+
     sem_deslocamento = "".join(desfazer_deslocamento(c, chave) for c in texto)
     return decodificar_base16(sem_deslocamento)
 
