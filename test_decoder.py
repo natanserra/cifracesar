@@ -1,8 +1,7 @@
-from decoder import ALFABETO, decoder
+from decoder import ALFABETO, decodificar
 
 
 def cifrar(texto, chave):
-    """Cifra um texto (só para teste), na ordem: base16 e depois deslocamento."""
     b16 = ""
     for c in texto:
         b16 += ALFABETO[ord(c) >> 4] + ALFABETO[ord(c) & 15]
@@ -14,4 +13,4 @@ def cifrar(texto, chave):
 def test_ida_e_volta():
     mensagem = "ola mundo"
     for chave in ALFABETO:
-        assert decoder(cifrar(mensagem, chave), chave) == mensagem
+        assert decodificar(cifrar(mensagem, chave), chave) == mensagem
